@@ -1,225 +1,258 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JobXperience</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#eee;font-family:'Nunito',sans-serif;display:flex;justify-content:center;min-height:100vh}
-#app{width:100%;max-width:430px;background:#F8F7FF;min-height:100vh;position:relative;box-shadow:0 0 60px rgba(0,0,0,0.15);overflow-x:hidden}
+body{background:#e5e7eb;font-family:Arial,sans-serif;display:flex;justify-content:center;min-height:100vh}
+#app{width:100%;max-width:430px;background:#F8F7FF;min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,0.1);overflow-x:hidden}
 .screen{padding-bottom:90px}
-.navbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #E0E7FF;display:flex;justify-content:space-around;padding:10px 0 18px;z-index:100;box-shadow:0 -4px 20px rgba(79,70,229,0.08)}
-.nav-btn{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#6B7280;font-family:'Nunito',sans-serif;font-size:11px;font-weight:600;padding:0 12px}
-.nav-btn.active{color:#4F46E5}
-.nav-dot{width:4px;height:4px;border-radius:50%;background:#4F46E5}
-.nav-icon{font-size:20px}
-.hero{background:linear-gradient(135deg,#4F46E5 0%,#3730A3 100%);border-radius:0 0 32px 32px;padding:50px 24px 40px;color:#fff;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.07)}
-.logo-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.logo-icon{width:40px;height:40px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
-.logo-text{font-size:22px;font-weight:900;letter-spacing:-0.5px}
-.hero h1{font-size:26px;font-weight:900;line-height:1.2;margin:8px 0 10px}
-.hero p{font-size:13px;opacity:0.82;margin-bottom:24px}
-.hero-btns{display:flex;gap:12px}
-.btn-primary{background:#fff;color:#4F46E5;border:none;border-radius:14px;padding:12px 22px;font-weight:800;font-size:14px;cursor:pointer;font-family:'Nunito',sans-serif}
-.btn-outline{background:rgba(255,255,255,0.15);color:#fff;border:2px solid rgba(255,255,255,0.4);border-radius:14px;padding:12px 22px;font-weight:700;font-size:14px;cursor:pointer;font-family:'Nunito',sans-serif}
-.card{background:#fff;border-radius:20px;border:1px solid #E0E7FF;box-shadow:0 2px 12px rgba(79,70,229,0.06)}
-.section-title{font-size:18px;font-weight:900;color:#1E1B4B;margin-bottom:16px}
-.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.feature-card{background:#fff;border-radius:18px;padding:18px 16px;border:1px solid #E0E7FF;box-shadow:0 2px 12px rgba(79,70,229,0.06)}
-.feature-icon{font-size:28px;margin-bottom:8px}
-.feature-title{font-size:13px;font-weight:800;color:#1E1B4B;margin-bottom:4px}
-.feature-desc{font-size:11px;color:#6B7280;line-height:1.5}
-.banner{background:linear-gradient(135deg,#6366F1,#8B5CF6);border-radius:20px;padding:20px;color:#fff;display:flex;align-items:center;gap:14px}
-.search-header{background:linear-gradient(135deg,#4F46E5,#3730A3);padding:50px 20px 20px;border-radius:0 0 30px 30px}
-.search-header h1{color:#fff;font-size:22px;font-weight:900;margin-bottom:16px}
-.search-box{background:#fff;border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:10px}
-.search-box input{border:none;outline:none;width:100%;font-family:'Nunito',sans-serif;font-size:14px;color:#1E1B4B}
-.job-item{background:#fff;border-radius:20px;padding:18px 20px;border:1px solid #E0E7FF;cursor:pointer;box-shadow:0 2px 12px rgba(79,70,229,0.07);display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;transition:transform 0.15s}
-.job-item:hover{transform:scale(1.01)}
-.job-icon-box{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
-.job-title{font-weight:800;font-size:16px;color:#1E1B4B}
-.job-sub{font-size:12px;color:#6B7280;margin-top:3px}
-.job-arrow{font-size:20px;color:#4F46E5}
-.detail-header{background:linear-gradient(135deg,#4F46E5,#3730A3);padding:50px 20px 30px;color:#fff;border-radius:0 0 30px 30px}
-.back-btn{background:rgba(255,255,255,0.2);border:none;border-radius:10px;color:#fff;padding:6px 14px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;margin-bottom:20px}
-.detail-icon{width:64px;height:64px;background:rgba(255,255,255,0.15);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0}
-.info-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #E0E7FF}
-.info-row:last-child{border-bottom:none}
-.info-label{font-size:11px;color:#6B7280}
-.info-value{font-size:14px;font-weight:700;color:#1E1B4B}
-.big-btn{width:100%;background:linear-gradient(135deg,#4F46E5,#3730A3);color:#fff;border:none;border-radius:16px;padding:16px;font-weight:800;font-size:16px;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 20px rgba(79,70,229,0.35)}
-.day-grid{display:flex;gap:10px}
-.day-btn{flex:1;padding:10px 6px;border-radius:14px;cursor:pointer;border:2px solid #E0E7FF;background:#fff;color:#1E1B4B;font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s}
-.day-btn.selected{border-color:#4F46E5;background:#4F46E5;color:#fff}
-.day-num{font-size:16px;font-weight:900}
-.day-label{font-size:9px;opacity:0.7}
-.time-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.time-btn{padding:12px;border-radius:14px;cursor:pointer;border:2px solid #E0E7FF;background:#fff;color:#1E1B4B;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;transition:all 0.2s}
-.time-btn.selected{border-color:#4F46E5;background:#4F46E5;color:#fff}
-.note-area{width:100%;border:2px solid #E0E7FF;border-radius:12px;padding:12px;font-family:'Nunito',sans-serif;font-size:13px;color:#1E1B4B;resize:none;outline:none}
-.confirm-header{background:linear-gradient(135deg,#4F46E5,#3730A3);width:100%;padding:50px 20px 50px;text-align:center;border-radius:0 0 40px 40px}
-.check-circle{width:80px;height:80px;background:#22C55E;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:38px;box-shadow:0 8px 30px rgba(34,197,94,0.4)}
-.summary-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #E0E7FF}
-.summary-row:last-child{border-bottom:none}
-.summary-label{font-size:13px;color:#6B7280}
-.summary-value{font-size:13px;font-weight:700;color:#1E1B4B}
-.btn-secondary{width:100%;background:#fff;color:#4F46E5;border:2px solid #4F46E5;border-radius:16px;padding:14px;font-weight:800;font-size:15px;cursor:pointer;font-family:'Nunito',sans-serif}
-.badge-confirmed{background:#DCFCE7;color:#16A34A;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
-.profile-header{background:linear-gradient(135deg,#4F46E5,#3730A3);padding:50px 20px 40px;color:#fff;border-radius:0 0 30px 30px;text-align:center}
-.profile-avatar{width:80px;height:80px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 12px}
-.profile-menu-item{background:#fff;border-radius:16px;padding:16px 20px;border:1px solid #E0E7FF;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 1px 8px rgba(79,70,229,0.05)}
-.empty-state{text-align:center;padding:60px 20px}
+/* Navbar */
+.navbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:2px solid #E0E7FF;display:flex;justify-content:space-around;padding:10px 0 16px;z-index:100}
+.nb{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:#9CA3AF;font-size:11px;font-weight:700;padding:0 10px}
+.nb.on{color:#4F46E5}
+.nb-dot{width:5px;height:5px;border-radius:50%;background:#4F46E5}
+/* Hero */
+.hero{background:linear-gradient(135deg,#4F46E5,#3730A3);padding:50px 24px 36px;color:#fff;border-radius:0 0 28px 28px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo-box{width:42px;height:42px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.logo-text{font-size:22px;font-weight:900}
+.hero h1{font-size:25px;font-weight:900;line-height:1.25;margin:6px 0 10px}
+.hero p{font-size:13px;opacity:0.85;margin-bottom:22px}
+.row{display:flex;gap:12px}
+.wb{background:#fff;color:#4F46E5;border:none;border-radius:14px;padding:12px 20px;font-weight:800;font-size:14px;cursor:pointer}
+.gb{background:rgba(255,255,255,0.18);color:#fff;border:2px solid rgba(255,255,255,0.45);border-radius:14px;padding:12px 20px;font-weight:700;font-size:14px;cursor:pointer}
+/* Sections */
+.sec{padding:24px 20px 0}
+.stitle{font-size:17px;font-weight:900;color:#1E1B4B;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fcard{background:#fff;border-radius:16px;padding:16px;border:1px solid #E0E7FF}
+.ficon{font-size:28px;margin-bottom:8px}
+.ftitle{font-size:13px;font-weight:800;color:#1E1B4B;margin-bottom:3px}
+.fdesc{font-size:11px;color:#6B7280;line-height:1.5}
+.banner{background:linear-gradient(135deg,#6366F1,#8B5CF6);border-radius:18px;padding:18px;color:#fff;display:flex;align-items:center;gap:14px;margin:18px 20px}
+/* Search */
+.stop{background:linear-gradient(135deg,#4F46E5,#3730A3);padding:50px 20px 20px;border-radius:0 0 28px 28px}
+.stop h1{color:#fff;font-size:22px;font-weight:900;margin-bottom:14px}
+.sbox{background:#fff;border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:8px}
+.sbox input{border:none;outline:none;width:100%;font-size:14px;color:#1E1B4B}
+.jlist{padding:16px 20px}
+/* Job item */
+.jitem{background:#fff;border-radius:18px;padding:16px 18px;border:1px solid #E0E7FF;cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;box-shadow:0 2px 10px rgba(79,70,229,0.06)}
+.jleft{display:flex;align-items:center;gap:12px}
+.jibox{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.jtitle{font-weight:800;font-size:15px;color:#1E1B4B}
+.jsub{font-size:12px;color:#6B7280;margin-top:2px}
+/* Detail */
+.dtop{background:linear-gradient(135deg,#4F46E5,#3730A3);padding:50px 20px 28px;color:#fff;border-radius:0 0 28px 28px}
+.bbtn{background:rgba(255,255,255,0.2);border:none;border-radius:10px;color:#fff;padding:6px 14px;cursor:pointer;font-size:13px;margin-bottom:18px}
+.dicon{width:62px;height:62px;background:rgba(255,255,255,0.15);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0}
+.card{background:#fff;border-radius:18px;border:1px solid #E0E7FF;padding:18px;margin-bottom:14px}
+.irow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f0f0f0}
+.irow:last-child{border:none}
+.ilbl{font-size:11px;color:#6B7280}
+.ival{font-size:14px;font-weight:700;color:#1E1B4B}
+.bigbtn{width:100%;background:linear-gradient(135deg,#4F46E5,#3730A3);color:#fff;border:none;border-radius:16px;padding:16px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 18px rgba(79,70,229,0.3)}
+/* Booking */
+.dgrid{display:flex;gap:8px}
+.dbtn{flex:1;padding:10px 4px;border-radius:12px;cursor:pointer;border:2px solid #E0E7FF;background:#fff;color:#1E1B4B;font-weight:700;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.dbtn.on{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.dnum{font-size:15px;font-weight:900}
+.dlbl{font-size:9px;opacity:0.7}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tbtn{padding:12px;border-radius:12px;cursor:pointer;border:2px solid #E0E7FF;background:#fff;color:#1E1B4B;font-weight:700;font-size:14px}
+.tbtn.on{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.ntarea{width:100%;border:2px solid #E0E7FF;border-radius:12px;padding:12px;font-size:13px;resize:none;outline:none;color:#1E1B4B}
+/* Confirm */
+.ctop{background:linear-gradient(135deg,#4F46E5,#3730A3);padding:50px 20px;text-align:center;border-radius:0 0 36px 36px}
+.ccheck{width:80px;height:80px;background:#22C55E;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:40px;box-shadow:0 6px 24px rgba(34,197,94,0.35)}
+.srow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.srow:last-child{border:none}
+.slbl{font-size:13px;color:#6B7280}
+.sval{font-size:13px;font-weight:700;color:#1E1B4B}
+.obtn{width:100%;background:#fff;color:#4F46E5;border:2px solid #4F46E5;border-radius:16px;padding:14px;font-weight:800;font-size:15px;cursor:pointer}
+.badge{background:#DCFCE7;color:#16A34A;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+/* Profile */
+.ptop{background:linear-gradient(135deg,#4F46E5,#3730A3);padding:50px 20px 36px;color:#fff;border-radius:0 0 28px 28px;text-align:center}
+.pavatar{width:78px;height:78px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 10px}
+.mitem{background:#fff;border-radius:14px;padding:16px 18px;border:1px solid #E0E7FF;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.empty{text-align:center;padding:50px 20px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
-const jobs = [
-  {id:1,title:"Doctor",category:"Healthcare",location:"Muscat",icon:"🩺",color:"#EEF2FF"},
-  {id:2,title:"Engineer",category:"Engineering",location:"Muscat",icon:"⚙️",color:"#F0FDF4"},
-  {id:3,title:"Graphic Designer",category:"Design",location:"Muscat",icon:"🎨",color:"#FFF7ED"},
-  {id:4,title:"Teacher",category:"Education",location:"Muscat",icon:"📚",color:"#FFF1F2"},
-  {id:5,title:"Marketing Specialist",category:"Marketing",location:"Muscat",icon:"📣",color:"#F0F9FF"},
+var JOBS=[
+  {id:1,t:"Doctor",c:"Healthcare",l:"Muscat",ic:"&#128714;",bg:"#EEF2FF"},
+  {id:2,t:"Engineer",c:"Engineering",l:"Muscat",ic:"&#9881;",bg:"#F0FDF4"},
+  {id:3,t:"Graphic Designer",c:"Design",l:"Muscat",ic:"&#127912;",bg:"#FFF7ED"},
+  {id:4,t:"Teacher",c:"Education",l:"Muscat",ic:"&#128218;",bg:"#FFF1F2"},
+  {id:5,t:"Marketing Specialist",c:"Marketing",l:"Muscat",ic:"&#128227;",bg:"#F0F9FF"}
 ];
-const times = ["9:00 AM","11:00 AM","4:00 PM","2:00 PM"];
-const days = [{day:"Mon",date:20},{day:"Tue",date:21},{day:"Wed",date:22},{day:"Thu",date:23},{day:"Fri",date:24}];
+var TIMES=["9:00 AM","11:00 AM","2:00 PM","4:00 PM"];
+var DAYS=[{d:"Mon",n:20},{d:"Tue",n:21},{d:"Wed",n:22},{d:"Thu",n:23},{d:"Fri",n:24}];
+var S={pg:"home",job:null,bk:null,sd:0,st:0,note:"",q:""};
 
-let state = {
-screen:“home”,selectedJob:null,bookingInfo:null,
-selectedDay:0,selectedTime:0,note:””,search:””
-};
+function go(p){S.pg=p;draw();}
+function sj(id){for(var i=0;i<JOBS.length;i++){if(JOBS[i].id==id){S.job=JOBS[i];S.pg="detail";draw();return;}}}
+function sd(i){S.sd=i;draw();}
+function st(i){S.st=i;draw();}
+function sq(v){S.q=v;draw();}
+function sn(v){S.note=v;}
+function book(){S.bk={job:S.job,day:DAYS[S.sd],time:TIMES[S.st]};S.pg="confirm";draw();}
 
-function setState(updates){state={…state,…updates};render();}
-
-function navbar(){
-const tabs=[{id:“home”,label:“Home”,icon:“🏠”},{id:“jobs”,label:“Explore”,icon:“🔍”},{id:“booking”,label:“Bookings”,icon:“📅”},{id:“profile”,label:“Profile”,icon:“👤”}];
-const active=[“home”,“jobs”,“booking”,“profile”].includes(state.screen)?state.screen:””;
-return `<div class="navbar">${tabs.map(t=>`<button class="nav-btn ${active===t.id?'active':''}" onclick="setState({screen:'${t.id}'})"><span class="nav-icon">${t.icon}</span>${t.label}${active===t.id?’<span class="nav-dot"></span>’:’’}</button>`).join('')}</div>`;
+function draw(){
+  var h="";
+  var p=S.pg;
+  if(p=="home")h=phome();
+  else if(p=="jobs")h=pjobs();
+  else if(p=="detail")h=pdetail();
+  else if(p=="bk")h=pbk();
+  else if(p=="confirm")h=pconfirm();
+  else if(p=="mybk")h=pmybk();
+  else if(p=="profile")h=pprofile();
+  else h=phome();
+  document.getElementById("app").innerHTML=h+pnav();
 }
 
-function homeScreen(){
-const features=[
-{icon:“💼”,title:“Real Job Experiences”,desc:“Try real jobs and discover what fits you.”},
-{icon:“📅”,title:“Easy Booking”,desc:“Book experiences in just a few clicks.”},
-{icon:“🧭”,title:“Career Guidance”,desc:“Make informed decisions about your future.”},
-{icon:“🛡️”,title:“Trusted & Safe”,desc:“Verified companies and secure experiences.”},
-];
-return `<div class="screen"> <div class="hero"> <div class="logo-row"><div class="logo-icon">🎯</div><span class="logo-text">JobXperience</span></div> <p style="font-size:13px;opacity:0.85;margin-bottom:4px">Hi there! 👋</p> <h1>Explore. Experience.<br>Choose your future.</h1> <p>Get real job experience and discover what suits you.</p> <div class="hero-btns"> <button class="btn-primary" onclick="setState({screen:'jobs'})">Explore Jobs</button> <button class="btn-outline" onclick="setState({screen:'booking'})">Book Experience</button> </div> </div> <div style="padding:28px 20px 0"> <p class="section-title">Why JobXperience?</p> <div class="feature-grid">${features.map(f=>`<div class="feature-card"><div class="feature-icon">${f.icon}</div><div class="feature-title">${f.title}</div><div class="feature-desc">${f.desc}</div></div>`).join(’’)}</div>
-</div>
-<div style="padding:20px">
-<div class="banner"><span style="font-size:36px">⭐</span><div><p style="font-weight:900;font-size:15px;margin-bottom:4px">For Students</p><p style="font-size:12px;opacity:0.85">Designed for high school and first-year students.</p></div></div>
-</div>
-
-  </div>`;
+function pnav(){
+  var T=[["home","Home","&#127968;"],["jobs","Explore","&#128269;"],["mybk","Bookings","&#128197;"],["profile","Profile","&#128100;"]];
+  var h='<div class="navbar">';
+  for(var i=0;i<T.length;i++){
+    var t=T[i],on=S.pg==t[0];
+    h+='<button class="nb'+(on?" on":"")+'" onclick="go(\''+t[0]+'\')">'+t[2]+'<span>'+(on?"<b>"+t[1]+"</b>":t[1])+'</span>'+(on?'<span class="nb-dot"></span>':"")+'</button>';
+  }
+  return h+"</div>";
 }
 
-function jobListScreen(){
-const filtered=jobs.filter(j=>j.title.toLowerCase().includes(state.search.toLowerCase())||j.category.toLowerCase().includes(state.search.toLowerCase()));
-return `<div class="screen"> <div class="search-header"> <h1>Explore Jobs</h1> <div class="search-box"><span>🔍</span><input value="${state.search}" placeholder="Search for jobs..." oninput="setState({search:this.value})"/></div> </div> <div style="padding:16px 20px"> ${filtered.map(job=>`<div class="job-item" onclick='selectJob(${job.id})'><div style="display:flex;align-items:center;gap:14px"><div class="job-icon-box" style="background:${job.color}">${job.icon}</div><div><div class="job-title">${job.title}</div><div class="job-sub">${job.category} • 📍 ${job.location}</div></div></div><span class="job-arrow">›</span></div>`).join(’’)}
-</div>
-
-  </div>`;
+function phome(){
+  return '<div class="screen">'+
+  '<div class="hero">'+
+    '<div class="logo"><div class="logo-box">&#127919;</div><span class="logo-text">JobXperience</span></div>'+
+    '<p style="font-size:13px;opacity:0.85;margin-bottom:4px">Hi there!</p>'+
+    '<h1>Explore. Experience.<br>Choose your future.</h1>'+
+    '<p>Get real job experience before you graduate.</p>'+
+    '<div class="row"><button class="wb" onclick="go(\'jobs\')">Explore Jobs</button><button class="gb" onclick="go(\'mybk\')">My Bookings</button></div>'+
+  '</div>'+
+  '<div class="sec">'+
+    '<p class="stitle">Why JobXperience?</p>'+
+    '<div class="grid2">'+
+      '<div class="fcard"><div class="ficon">&#128188;</div><div class="ftitle">Real Experiences</div><div class="fdesc">Try real jobs before you commit.</div></div>'+
+      '<div class="fcard"><div class="ficon">&#128197;</div><div class="ftitle">Easy Booking</div><div class="fdesc">Book in just a few clicks.</div></div>'+
+      '<div class="fcard"><div class="ficon">&#129517;</div><div class="ftitle">Career Guidance</div><div class="fdesc">Make informed decisions.</div></div>'+
+      '<div class="fcard"><div class="ficon">&#128737;</div><div class="ftitle">Trusted &amp; Safe</div><div class="fdesc">Verified companies only.</div></div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="banner"><span style="font-size:34px">&#11088;</span><div><p style="font-weight:900;font-size:15px;margin-bottom:3px">For Students</p><p style="font-size:12px;opacity:0.9">Designed for high school and first-year students.</p></div></div>'+
+  '</div>';
 }
 
-function selectJob(id){
-const job=jobs.find(j=>j.id===id);
-setState({selectedJob:job,screen:‘detail’});
+function pjobs(){
+  var q=S.q.toLowerCase();
+  var h='<div class="screen">'+
+    '<div class="stop"><h1>Explore Jobs</h1><div class="sbox"><span>&#128269;</span><input value="'+S.q+'" placeholder="Search jobs..." oninput="sq(this.value)"/></div></div>'+
+    '<div class="jlist">';
+  for(var i=0;i<JOBS.length;i++){
+    var j=JOBS[i];
+    if(!q||j.t.toLowerCase().indexOf(q)>=0||j.c.toLowerCase().indexOf(q)>=0){
+      h+='<div class="jitem" onclick="sj('+j.id+')">'+
+        '<div class="jleft"><div class="jibox" style="background:'+j.bg+'">'+j.ic+'</div>'+
+        '<div><div class="jtitle">'+j.t+'</div><div class="jsub">'+j.c+' &bull; '+j.l+'</div></div></div>'+
+        '<span style="font-size:22px;color:#4F46E5;font-weight:900">&rsaquo;</span></div>';
+    }
+  }
+  return h+'</div></div>';
 }
 
-function jobDetailScreen(){
-const job=state.selectedJob;
-if(!job) return ‘’;
-const details=[
-{icon:“⏱”,label:“Duration”,value:“1 Day”},
-{icon:“👥”,label:“Age Group”,value:“16–25 years”},
-{icon:“🏢”,label:“Experience Type”,value:“In-person”},
-{icon:“📆”,label:“Available Dates”,value:“May 20 – May 30, 2024”},
-];
-return `<div class="screen"> <div class="detail-header"> <button class="back-btn" onclick="setState({screen:'jobs'})">‹ Back</button> <div style="display:flex;align-items:center;gap:16px"> <div class="detail-icon">${job.icon}</div> <div><h1 style="font-size:24px;font-weight:900">${job.title}</h1><p style="opacity:0.85;font-size:13px;margin-top:4px">${job.category} • 📍 ${job.location}</p></div> </div> </div> <div style="padding:24px 20px"> <div class="card" style="padding:20px;margin-bottom:16px"> <h3 style="font-size:15px;font-weight:800;color:#1E1B4B;margin-bottom:10px">About the Experience</h3> <p style="color:#6B7280;font-size:13px;line-height:1.7">Shadow a real ${job.title.toLowerCase()} and explore daily tasks, client care, and the ${job.category.toLowerCase()} environment.</p> </div> <div class="card" style="padding:20px;margin-bottom:20px"> ${details.map((d,i)=>`<div class="info-row" style="${i===details.length-1?'border-bottom:none':''}"><span style="font-size:20px;width:28px;text-align:center">${d.icon}</span><div><div class="info-label">${d.label}</div><div class="info-value">${d.value}</div></div></div>`).join(’’)}
-</div>
-<button class="big-btn" onclick="setState({screen:'bookingScreen'})">Book Now 🚀</button>
-</div>
-
-  </div>`;
+function pdetail(){
+  var j=S.job;if(!j)return phome();
+  return '<div class="screen">'+
+    '<div class="dtop">'+
+      '<button class="bbtn" onclick="go(\'jobs\')">&lsaquo; Back</button>'+
+      '<div style="display:flex;align-items:center;gap:14px">'+
+        '<div class="dicon">'+j.ic+'</div>'+
+        '<div><h1 style="font-size:23px;font-weight:900">'+j.t+'</h1><p style="opacity:0.85;font-size:13px;margin-top:3px">'+j.c+' &bull; '+j.l+'</p></div>'+
+      '</div>'+
+    '</div>'+
+    '<div style="padding:22px 20px">'+
+      '<div class="card"><h3 style="font-size:15px;font-weight:800;color:#1E1B4B;margin-bottom:9px">About</h3><p style="color:#6B7280;font-size:13px;line-height:1.7">Shadow a real '+j.t.toLowerCase()+' for one full day and explore the '+j.c.toLowerCase()+' field.</p></div>'+
+      '<div class="card">'+
+        '<div class="irow"><span style="font-size:18px;width:26px">&#8987;</span><div><div class="ilbl">Duration</div><div class="ival">1 Day</div></div></div>'+
+        '<div class="irow"><span style="font-size:18px;width:26px">&#128101;</span><div><div class="ilbl">Age Group</div><div class="ival">16 - 25 years</div></div></div>'+
+        '<div class="irow"><span style="font-size:18px;width:26px">&#127970;</span><div><div class="ilbl">Type</div><div class="ival">In-person</div></div></div>'+
+        '<div class="irow"><span style="font-size:18px;width:26px">&#128197;</span><div><div class="ilbl">Dates</div><div class="ival">May 20 - May 30</div></div></div>'+
+      '</div>'+
+      '<button class="bigbtn" onclick="go(\'bk\')">Book Now</button>'+
+    '</div></div>';
 }
 
-function bookingScreen(){
-const job=state.selectedJob;
-return `<div class="screen"> <div class="detail-header"> <button class="back-btn" onclick="setState({screen:'detail'})">‹ Back</button> <h1 style="font-size:22px;font-weight:900">Book Experience</h1> ${job?`<p style="opacity:0.85;font-size:13px;margin-top:6px">${job.icon} ${job.title} · 📍 ${job.location}</p>`:''} </div> <div style="padding:24px 20px;display:flex;flex-direction:column;gap:20px"> <div class="card" style="padding:20px"> <h3 style="font-size:15px;font-weight:800;color:#1E1B4B;margin-bottom:14px">Select Date</h3> <div class="day-grid">${days.map((d,i)=>`<button class="day-btn ${state.selectedDay===i?'selected':''}" onclick="setState({selectedDay:${i}})"><span class="day-label">${d.day}</span><span class="day-num">${d.date}</span><span class="day-label">May</span></button>`).join('')}</div> </div> <div class="card" style="padding:20px"> <h3 style="font-size:15px;font-weight:800;color:#1E1B4B;margin-bottom:14px">Select Time</h3> <div class="time-grid">${times.map((t,i)=>`<button class="time-btn ${state.selectedTime===i?'selected':''}" onclick="setState({selectedTime:${i}})">${t}</button>`).join(’’)}</div>
-</div>
-<div class="card" style="padding:20px">
-<h3 style="font-size:15px;font-weight:800;color:#1E1B4B;margin-bottom:10px">Additional Notes (Optional)</h3>
-<textarea class="note-area" rows="3" placeholder="Any questions or notes for the professional?" oninput="setState({note:this.value})">${state.note}</textarea>
-</div>
-<button class="big-btn" onclick="confirmBooking()">Confirm Booking ✓</button>
-</div>
-
-  </div>`;
+function pbk(){
+  var j=S.job;
+  var dh="";
+  for(var i=0;i<DAYS.length;i++) dh+='<button class="dbtn'+(S.sd==i?" on":"")+'" onclick="sd('+i+')"><span class="dlbl">'+DAYS[i].d+'</span><span class="dnum">'+DAYS[i].n+'</span><span class="dlbl">May</span></button>';
+  var th="";
+  for(var i=0;i<TIMES.length;i++) th+='<button class="tbtn'+(S.st==i?" on":"")+'" onclick="st('+i+')">'+TIMES[i]+'</button>';
+  return '<div class="screen">'+
+    '<div class="dtop"><button class="bbtn" onclick="go(\'detail\')">&lsaquo; Back</button><h1 style="font-size:21px;font-weight:900">Book Experience</h1>'+(j?'<p style="opacity:0.85;font-size:13px;margin-top:5px">'+j.t+' &bull; '+j.l+'</p>':"")+'</div>'+
+    '<div style="padding:22px 20px;display:flex;flex-direction:column;gap:14px">'+
+      '<div class="card"><h3 style="font-size:15px;font-weight:800;color:#1E1B4B;margin-bottom:12px">Select Date</h3><div class="dgrid">'+dh+'</div></div>'+
+      '<div class="card"><h3 style="font-size:15px;font-weight:800;color:#1E1B4B;margin-bottom:12px">Select Time</h3><div class="tgrid">'+th+'</div></div>'+
+      '<div class="card"><h3 style="font-size:15px;font-weight:800;color:#1E1B4B;margin-bottom:9px">Notes (Optional)</h3><textarea class="ntarea" rows="3" placeholder="Any questions?" oninput="sn(this.value)">'+S.note+'</textarea></div>'+
+      '<button class="bigbtn" onclick="book()">Confirm Booking</button>'+
+    '</div></div>';
 }
 
-function confirmBooking(){
-setState({bookingInfo:{job:state.selectedJob,day:days[state.selectedDay],time:times[state.selectedTime],note:state.note},screen:“confirmation”});
+function pconfirm(){
+  var b=S.bk;if(!b)return phome();
+  return '<div class="screen">'+
+    '<div class="ctop">'+
+      '<div class="ccheck">&#10003;</div>'+
+      '<h1 style="color:#fff;font-size:23px;font-weight:900;margin-bottom:6px">Booking Confirmed!</h1>'+
+      '<p style="color:rgba(255,255,255,0.85);font-size:13px">Your experience has been booked.</p>'+
+    '</div>'+
+    '<div style="padding:22px 20px">'+
+      '<div class="card" style="margin-bottom:16px">'+
+        '<h3 style="font-size:15px;font-weight:800;color:#1E1B4B;margin-bottom:14px">Summary</h3>'+
+        '<div class="srow"><span class="slbl">Job</span><span class="sval">'+(b.job?b.job.t:"")+'</span></div>'+
+        '<div class="srow"><span class="slbl">Location</span><span class="sval">'+(b.job?b.job.l:"")+'</span></div>'+
+        '<div class="srow"><span class="slbl">Date</span><span class="sval">'+(b.day?b.day.d+" "+b.day.n+" May":"")+'</span></div>'+
+        '<div class="srow"><span class="slbl">Time</span><span class="sval">'+b.time+'</span></div>'+
+      '</div>'+
+      '<div style="display:flex;flex-direction:column;gap:12px">'+
+        '<button class="obtn" onclick="go(\'mybk\')">View My Bookings</button>'+
+        '<button class="bigbtn" onclick="go(\'home\')">Back to Home</button>'+
+      '</div>'+
+    '</div></div>';
 }
 
-function confirmationScreen(){
-const b=state.bookingInfo;
-if(!b) return ‘’;
-const rows=[
-{icon:b.job?.icon||“💼”,label:“Job”,value:b.job?.title},
-{icon:“🏥”,label:“Company”,value:b.job?.category},
-{icon:“📍”,label:“Location”,value:b.job?.location},
-{icon:“📅”,label:“Date”,value:`${b.day?.day}, ${b.day?.date} May 2024`},
-{icon:“⏰”,label:“Time”,value:b.time},
-];
-return `<div class="screen"> <div class="confirm-header"> <div class="check-circle">✓</div> <h1 style="color:#fff;font-size:24px;font-weight:900;margin-bottom:8px">Booking Confirmed!</h1> <p style="color:rgba(255,255,255,0.8);font-size:13px">Your job experience has been successfully booked.</p> </div> <div style="padding:24px 20px"> <div class="card" style="padding:20px;margin-bottom:20px"> <h3 style="font-size:16px;font-weight:800;color:#1E1B4B;margin-bottom:16px">Booking Summary</h3> ${rows.map(r=>`<div class="summary-row"><span class="summary-label">${r.icon} ${r.label}</span><span class="summary-value">${r.value}</span></div>`).join(’’)}
-</div>
-<p style="text-align:center;font-size:12px;color:#6B7280;margin-bottom:20px">You will receive a confirmation email with more details.</p>
-<div style="display:flex;flex-direction:column;gap:12px">
-<button class="btn-secondary" onclick="setState({screen:'booking'})">Go to My Bookings</button>
-<button class="big-btn" onclick="setState({screen:'home'})">Back to Home 🏠</button>
-</div>
-</div>
-
-  </div>`;
+function pmybk(){
+  var b=S.bk;
+  var c=b?
+    '<div class="card"><div style="display:flex;align-items:center;justify-content:space-between">'+
+      '<div style="display:flex;align-items:center;gap:12px">'+
+        '<div class="jibox" style="background:'+(b.job?b.job.bg:"#EEF2FF")+'">'+(b.job?b.job.ic:"")+'</div>'+
+        '<div><div class="jtitle">'+(b.job?b.job.t:"")+'</div><div class="jsub">'+(b.day?b.day.d+" "+b.day.n+" May":"")+' &bull; '+b.time+'</div></div>'+
+      '</div><span class="badge">Confirmed</span></div></div>':
+    '<div class="empty"><p style="font-size:48px;margin-bottom:14px">&#128203;</p><p style="color:#6B7280;font-size:15px;margin-bottom:16px">No bookings yet.</p><button style="background:#4F46E5;color:#fff;border:none;border-radius:14px;padding:12px 24px;font-weight:700;cursor:pointer" onclick="go(\'jobs\')">Explore Jobs</button></div>';
+  return '<div class="screen">'+
+    '<div class="dtop" style="padding:50px 20px 28px"><h1 style="font-size:22px;font-weight:900">My Bookings</h1><p style="opacity:0.8;font-size:13px;margin-top:5px">Track your experiences</p></div>'+
+    '<div style="padding:20px">'+c+'</div></div>';
 }
 
-function bookingsScreen(){
-const b=state.bookingInfo;
-return `<div class="screen"> <div class="detail-header" style="padding:50px 20px 30px"> <h1 style="font-size:22px;font-weight:900">My Bookings</h1> <p style="opacity:0.8;font-size:13px;margin-top:6px">Track your experiences</p> </div> <div style="padding:20px"> ${b?`<div class="card" style="padding:20px"><div style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:14px"><div class="job-icon-box" style="background:#EEF2FF">${b.job?.icon}</div><div><div class="job-title">${b.job?.title}</div><div class="job-sub">${b.day?.day}, ${b.day?.date} May • ${b.time}</div></div></div><span class="badge-confirmed">Confirmed</span></div></div>`:`<div class="empty-state"><div style="font-size:60px;margin-bottom:16px">📭</div><p style="color:#6B7280;font-size:15px;margin-bottom:16px">No bookings yet.</p><button class="btn-primary" style="background:#4F46E5;color:#fff;border:none;border-radius:14px;padding:12px 24px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif" onclick="setState({screen:'jobs'})">Explore Jobs</button></div>`}
-</div>
-
-  </div>`;
+function pprofile(){
+  var items=["Edit Profile","Notifications","Help &amp; Support","About JobXperience","Sign Out"];
+  var h='<div class="screen">'+
+    '<div class="ptop"><div class="pavatar">&#128100;</div>'+
+    '<h2 style="font-size:20px;font-weight:900">Student Profile</h2>'+
+    '<p style="opacity:0.8;font-size:13px;margin-top:3px">High School Student</p></div>'+
+    '<div style="padding:20px">';
+  for(var i=0;i<items.length;i++) h+='<div class="mitem"><span style="font-size:14px;font-weight:700;color:'+(i==4?"#EF4444":"#1E1B4B")+'">'+items[i]+'</span><span style="color:#9CA3AF;font-size:18px">&rsaquo;</span></div>';
+  return h+'</div></div>';
 }
 
-function profileScreen(){
-const items=[“Edit Profile”,“Notification Settings”,“Help & Support”,“About JobXperience”,“Sign Out”];
-return `<div class="screen"> <div class="profile-header"> <div class="profile-avatar">👤</div> <h2 style="font-size:20px;font-weight:900">Student Profile</h2> <p style="opacity:0.8;font-size:13px;margin-top:4px">High School Student</p> </div> <div style="padding:20px"> ${items.map((item,i)=>`<div class="profile-menu-item"><span style="font-size:14px;font-weight:700;color:${i===4?'#EF4444':'#1E1B4B'}">${item}</span><span style="color:#6B7280">›</span></div>`).join(’’)}
-</div>
-
-  </div>`;
-}
-
-function render(){
-let content=’’;
-switch(state.screen){
-case ‘home’: content=homeScreen(); break;
-case ‘jobs’: content=jobListScreen(); break;
-case ‘detail’: content=jobDetailScreen(); break;
-case ‘bookingScreen’: content=bookingScreen(); break;
-case ‘confirmation’: content=confirmationScreen(); break;
-case ‘booking’: content=bookingsScreen(); break;
-case ‘profile’: content=profileScreen(); break;
-default: content=homeScreen();
-}
-document.getElementById(‘app’).innerHTML=content+navbar();
-}
-
-render();
+draw();
 </script>
-
 </body>
 </html>
